@@ -17,6 +17,8 @@ npm run dev
 
 Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to build the production assets in `public`.
 
+With [clj-kondo](https://github.com/clj-kondo/clj-kondo#installation) on your PATH, run `npm run lint` to load dependency lint settings and check `src` and `test`.
+
 ## Structure
 
 - `src/dev/lanjoni/core.cljs` mounts the UIx app. `routes.cljs` defines the routes and `infra/router.cljs` exposes the current hash route through UIx context.
