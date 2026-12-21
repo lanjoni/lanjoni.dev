@@ -1,9 +1,7 @@
 (ns dev.lanjoni.panels.shell.components
   (:require [dev.lanjoni.infra.flex.hook :refer [use-flex]]
-
             [dev.lanjoni.infra.user-config.state :as user-config.state]
             [dev.lanjoni.utils :as utils]
-            [reitit.frontend.easy :as rfe]
             [uix.core :as uix :refer [$ defui]]))
 
 (defui navbar-items
@@ -14,15 +12,15 @@
     :data-testid "navbar-items-component"}
    ($ :li
     ($ :a
-     {:on-click #(rfe/push-state :dev.lanjoni.routes/home)}
+     {:href "#/"}
      "home"))
    ($ :li
     ($ :a
-     {:on-click #(rfe/push-state :dev.lanjoni.routes/about)}
+     {:href "#/about"}
      "about"))
    ($ :li
     ($ :a
-     {:on-click #(rfe/push-state :dev.lanjoni.routes/writing)}
+     {:href "#/writing"}
      "writing"))))
 
 (defui theme-controller []

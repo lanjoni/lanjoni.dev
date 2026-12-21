@@ -4,8 +4,7 @@
         town.lilac/flex         {:git/url "https://github.com/lilactown/flex"
                                  :git/sha "346bad039b560a62529a39af66e0afe35565b125"}
         lambdaisland/fetch      {:mvn/version "1.5.83"}
-        metosin/reitit-frontend {:mvn/version "0.5.18"}
-        metosin/reitit-spec     {:mvn/version "0.5.18"}
+        metosin/reitit-frontend {:mvn/version "0.10.1"}
         funcool/promesa         {:mvn/version "11.0.678"}
         mhuebert/kitchen-async  {:mvn/version "0.1.0"}}
  :aliases {:dev {:extra-paths ["test"]

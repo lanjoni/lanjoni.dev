@@ -1,6 +1,5 @@
 (ns dev.lanjoni.panels.writing.view
-  (:require [uix.core :refer [$ defui]]
-            [reitit.frontend.easy :as rfe]))
+  (:require [uix.core :refer [$ defui]]))
 
 (def ^:private content-list
   {:posts
@@ -45,7 +44,7 @@
         ($ :h2
          {:className "text-3xl font-bold"}
          ($ :a
-          {:on-click #(rfe/push-state :dev.lanjoni.routes/content {:content-name path})
+          {:href (str "#/writing/" path)
            :className "cursor-pointer hover:text-gray transition duration-300 ease-in-out"}
           title))
         ($ :p
