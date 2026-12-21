@@ -4,16 +4,16 @@ Static personal blog and Markdown article site built with ClojureScript, [UIx](h
 
 ## Development
 
-Install Node.js, a JDK, and the Clojure CLI, then run:
+Install Node.js 24, JDK 21, and the Clojure CLI, then run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-- App: http://localhost:5000
-- Browser tests: http://localhost:5001
-- Shadow CLJS tools: http://localhost:5002
+- App: http://localhost:5100
+- Browser tests: http://localhost:5200
+- Shadow CLJS tools: http://localhost:9630
 
 Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to build the production assets in `public`.
 

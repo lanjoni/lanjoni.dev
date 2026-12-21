@@ -1,4 +1,5 @@
 /.clj-kondo/.cache
+/.clj-kondo/com.thheller/shadow-grove/
 /.cpcache
 /.lsp
 /.shadow-cljs

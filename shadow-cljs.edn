@@ -1,6 +1,6 @@
 {:deps {:aliases [:dev]}
- :dev-http {5000 "public"
-            5001 "public/test"}
+ :dev-http {5100 "public"
+            5200 "public/test"}
  :builds {:app {:target           :browser
                 :output-dir       "public/js"
                 :modules          {:app {:init-fn dev.lanjoni.core/init}}

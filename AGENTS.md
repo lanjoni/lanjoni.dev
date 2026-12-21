@@ -36,9 +36,9 @@ Use these commands from the repository root:
 
 Local development URLs after `npm run dev`:
 
-- App: `http://localhost:5000`
-- Browser test output: `http://localhost:5001`
-- Shadow CLJS tools: `http://localhost:5002`
+- App: `http://localhost:5100`
+- Browser test output: `http://localhost:5200`
+- Shadow CLJS tools: `http://localhost:9630`
 
 Do not run tests unless the user explicitly asks. In particular, do not run `npm run ci-tests` proactively. Do not run `lein lint` or `lein lint-fix`.
 
