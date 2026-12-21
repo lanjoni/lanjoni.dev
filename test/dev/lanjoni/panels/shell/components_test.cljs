@@ -1,5 +1,6 @@
 (ns dev.lanjoni.panels.shell.components-test
   (:require [cljs.test :refer [async deftest is testing use-fixtures]]
+            [dev.lanjoni.infra.preferences :as preferences]
             [dev.lanjoni.panels.shell.components :as components]
             [dev.lanjoni.aux.testing-library :as tl]
             [uix.core :refer [$]]
@@ -52,19 +53,29 @@
             (fn [err] (is (= nil err))
               (done))))))
 
-(deftest theme-persistence-test
+(deftest shared-theme-persistence-test
   (let [storage js/localStorage
-        stored (.getItem storage "preferences")]
+        stored (.getItem storage "preferences")
+        root js/document.documentElement
+        theme (.getAttribute root "data-theme")
+        initial @preferences/state]
     (try
-      (.removeItem storage "preferences")
-      (let [view (tl/render ($ components/theme-controller))
-            toggle (.getByTestId view "theme-controller-button")]
-        (tl/click toggle)
+      (reset! preferences/state {:dark-mode true})
+      (let [first-view (tl/render ($ components/theme-controller))
+            second-view (tl/render ($ components/theme-controller))
+            first-toggle (.getByTestId first-view "theme-controller-button")
+            second-toggle (.getByTestId second-view "theme-controller-button")]
+        (is (false? (.-checked second-toggle)))
+        (tl/click first-toggle)
+        (is (true? (.-checked second-toggle)))
         (is (= "{:dark-mode false}" (.getItem storage "preferences")))
-        (.unmount view)
-        (tl/render ($ components/theme-controller))
-        (is (= "lofi" (.getAttribute js/document.documentElement "data-theme"))))
+        (is (= "lofi" (.getAttribute root "data-theme"))))
       (finally
+        (tl/cleanup)
+        (reset! preferences/state initial)
+        (if theme
+          (.setAttribute root "data-theme" theme)
+          (.removeAttribute root "data-theme"))
         (if stored
           (.setItem storage "preferences" stored)
           (.removeItem storage "preferences"))))))

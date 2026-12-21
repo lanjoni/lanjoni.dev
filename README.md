@@ -20,7 +20,7 @@ Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to bu
 ## Structure
 
 - `src/dev/lanjoni/core.cljs` mounts the UIx app. `routes.cljs` defines the routes and `infra/router.cljs` exposes the current hash route through UIx context.
-- `src/dev/lanjoni/panels` contains the views. The theme controller stores preferences in local storage, and the article view owns and cancels its Markdown request when navigating away.
+- `src/dev/lanjoni/panels` contains the views. The shared theme preference uses a ClojureScript atom and UIx `use-atom`, with persistence in local storage. The article view owns and cancels its Markdown request when navigating away.
 - `public/css/index.css` configures Tailwind CSS and DaisyUI.
 - `public/md` contains the articles. For example, `public/md/meet-datomic.md` is served at `/#/writing/meet-datomic`. Update the list in `src/dev/lanjoni/panels/writing/view.cljs` to link a new article from the writing page.
 

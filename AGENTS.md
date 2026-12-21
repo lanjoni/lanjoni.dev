@@ -84,9 +84,10 @@ Do not run tests unless the user explicitly asks. In particular, do not run `npm
 
 ## State And Effects
 
-- Keep state local to the UIx component that owns it. Route state is shared through `use-route`.
+- Keep component state local. Route state is scoped to the router and shared through `use-route`.
+- For app-wide state, use a ClojureScript atom and subscribe with `uix/use-atom`.
 - Keep async fetch behavior feature-local. The article view uses effect cleanup to abort outstanding requests; preserve that guard against stale responses.
-- Theme preferences are stored under `preferences` in local storage.
+- Theme preferences live in `src/dev/lanjoni/infra/preferences.cljs` and are persisted under `preferences` in local storage.
 
 ## Tests
 

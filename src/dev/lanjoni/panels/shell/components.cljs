@@ -1,5 +1,5 @@
 (ns dev.lanjoni.panels.shell.components
-  (:require [dev.lanjoni.utils :as utils]
+  (:require [dev.lanjoni.infra.preferences :as preferences]
             [uix.core :as uix :refer [$ defui]]))
 
 (defui navbar-items
@@ -22,13 +22,12 @@
      "writing"))))
 
 (defui theme-controller []
-  (let [[{:keys [dark-mode] :as preferences} set-preferences]
-        (uix/use-state utils/get-stored-preferences)]
+  (let [{:keys [dark-mode] :as theme} (uix/use-atom preferences/state)]
     (uix/use-effect
      (fn []
-       (utils/apply-theme dark-mode)
-       (utils/set-stored-preferences preferences))
-     [dark-mode preferences])
+       (preferences/apply-theme dark-mode)
+       (preferences/set-stored-preferences theme))
+     [dark-mode theme])
 
     ($ :label
      {:data-testid "theme-controller-component"}
@@ -36,7 +35,7 @@
       {:type "checkbox"
        :className "theme-controller hidden"
        :checked (not dark-mode)
-       :on-change (fn [_] (set-preferences #(update % :dark-mode not)))
+       :on-change (fn [_] (swap! preferences/state update :dark-mode not))
        :data-testid "theme-controller-button"})
 
      (if dark-mode
