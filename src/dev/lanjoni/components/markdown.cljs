@@ -5,7 +5,7 @@
 
 (defui markdown [{:keys [content]}]
   ($ :div
-   {:data-testid "markdown-component"}
-   ($ ReactMarkdown
-      {:children content
-       :remarkPlugins (clj->js [remarkGfm])})))
+     {:data-testid "markdown-component"}
+     ($ ReactMarkdown
+        {:children content
+         :remarkPlugins (clj->js [remarkGfm])})))

@@ -29,35 +29,35 @@
 
 (defui writing []
   ($ :div
-   ($ :h1
-    {:className "text-5xl font-black"}
-    "writing")
-   ($ :div
-    {:className "text-xl mt-6 flex flex-col space-y-6"}
-    ($ :p
-     "I write about software engineering, open source, and functional programming. Here are some of my latest posts:")
-    ($ :div
-     {:className "space-y-6"}
-     (for [{:keys [title description published-at path tags]} (:posts content-list)]
-       ($ :div
-        {:key path}
-        ($ :h2
-         {:className "text-3xl font-bold"}
-         ($ :a
-          {:href (str "#/writing/" path)
-           :className "cursor-pointer hover:text-gray transition duration-300 ease-in-out"}
-          title))
+     ($ :h1
+        {:className "text-5xl font-black"}
+        "writing")
+     ($ :div
+        {:className "text-xl mt-6 flex flex-col space-y-6"}
         ($ :p
-         {:className "text-xl"}
-         description)
-        ($ :p
-         {:className "text-sm text-gray"}
-         (str "Published at " published-at))
+           "I write about software engineering, open source, and functional programming. Here are some of my latest posts:")
         ($ :div
-         {:className "space-x-2"
-          :data-testid "tag-container"}
-         (for [tag tags]
-           ($ :span
-            {:className "text-sm text-gray bg-[#F3F4F6] px-2 py-1 rounded"
-             :key tag}
-            tag)))))))))
+           {:className "space-y-6"}
+           (for [{:keys [title description published-at path tags]} (:posts content-list)]
+             ($ :div
+                {:key path}
+                ($ :h2
+                   {:className "text-3xl font-bold"}
+                   ($ :a
+                      {:href (str "#/writing/" path)
+                       :className "cursor-pointer hover:text-gray transition duration-300 ease-in-out"}
+                      title))
+                ($ :p
+                   {:className "text-xl"}
+                   description)
+                ($ :p
+                   {:className "text-sm text-gray"}
+                   (str "Published at " published-at))
+                ($ :div
+                   {:className "space-x-2"
+                    :data-testid "tag-container"}
+                   (for [tag tags]
+                     ($ :span
+                        {:className "text-sm text-gray bg-[#F3F4F6] px-2 py-1 rounded"
+                         :key tag}
+                        tag)))))))))

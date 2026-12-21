@@ -12,11 +12,11 @@
     (uix/use-effect
      (fn []
        (let [navigation (history/start! router
-                                       (fn [match _]
-                                         (when (and match (not (:fragment match)))
-                                           (.scrollTo js/window 0 0))
-                                         (set-route match))
-                                       {:use-fragment true})]
+                                        (fn [match _]
+                                          (when (and match (not (:fragment match)))
+                                            (.scrollTo js/window 0 0))
+                                          (set-route match))
+                                        {:use-fragment true})]
          #(history/stop! navigation)))
      [router])
     ($ route-context {:value route} children)))
