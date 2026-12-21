@@ -1,5 +1,5 @@
 {:deps {:aliases [:dev]}
- :dev-http {5000 "public"
+ :dev-http {5100 "public"
             5001 "public/test"}
  :builds {:app {:target           :browser
                 :output-dir       "public/js"

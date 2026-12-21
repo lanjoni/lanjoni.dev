@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-- App: http://localhost:5000
+- App: http://localhost:5100
 - Browser tests: http://localhost:5001
-- Shadow CLJS tools: http://localhost:5002
+- Shadow CLJS tools: http://localhost:9630
 
 Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to build the production assets in `public`.
 
