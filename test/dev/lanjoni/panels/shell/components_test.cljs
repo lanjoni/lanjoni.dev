@@ -54,31 +54,36 @@
               (done))))))
 
 (deftest shared-theme-persistence-test
-  (let [storage js/localStorage
-        stored (.getItem storage "preferences")
-        root js/document.documentElement
-        theme (.getAttribute root "data-theme")
-        initial @preferences/state]
-    (try
-      (reset! preferences/state {:dark-mode true})
-      (let [first-view (tl/render ($ components/theme-controller))
-            second-view (tl/render ($ components/theme-controller))
-            first-toggle (.getByTestId first-view "theme-controller-button")
-            second-toggle (.getByTestId second-view "theme-controller-button")]
-        (is (false? (.-checked second-toggle)))
-        (tl/click first-toggle)
-        (is (true? (.-checked second-toggle)))
-        (is (= "{:dark-mode false}" (.getItem storage "preferences")))
-        (is (= "lofi" (.getAttribute root "data-theme"))))
-      (finally
-        (tl/cleanup)
-        (reset! preferences/state initial)
-        (if theme
-          (.setAttribute root "data-theme" theme)
-          (.removeAttribute root "data-theme"))
-        (if stored
-          (.setItem storage "preferences" stored)
-          (.removeItem storage "preferences"))))))
+  (async done
+         (let [storage js/localStorage
+               stored (.getItem storage "preferences")
+               root js/document.documentElement
+               theme (.getAttribute root "data-theme")
+               initial @preferences/state]
+           (reset! preferences/state {:dark-mode true})
+           (-> (p/let [first-view (tl/render ($ components/theme-controller))
+                       second-view (tl/render ($ components/theme-controller))
+                       first-toggle (.getByTestId first-view "theme-controller-button")
+                       second-toggle (.getByTestId second-view "theme-controller-button")]
+                 (is (false? (.-checked second-toggle)))
+                 (tl/click first-toggle)
+                 (p/let [checked (tl/wait-for
+                                  #(or (.-checked second-toggle)
+                                       (throw (js/Error. "Second theme control did not update"))))]
+                   (is (true? checked))
+                   (is (= "{:dark-mode false}" (.getItem storage "preferences")))
+                   (is (= "lofi" (.getAttribute root "data-theme")))))
+               (p/catch (fn [error] (is (nil? error))))
+               (p/finally (fn []
+                            (tl/cleanup)
+                            (reset! preferences/state initial)
+                            (if theme
+                              (.setAttribute root "data-theme" theme)
+                              (.removeAttribute root "data-theme"))
+                            (if stored
+                              (.setItem storage "preferences" stored)
+                              (.removeItem storage "preferences"))
+                            (done)))))))
 
 (deftest navbar-component-test
   (testing "navbar component should render with correct properties"
