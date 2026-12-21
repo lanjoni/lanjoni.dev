@@ -4,7 +4,7 @@ Static personal blog and Markdown article site built with ClojureScript, [UIx](h
 
 ## Development
 
-Install Node.js, a JDK, and the Clojure CLI, then run:
+Install Node.js 24, JDK 21, and the Clojure CLI, then run:
 
 ```sh
 npm ci

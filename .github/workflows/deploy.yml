@@ -11,7 +11,7 @@ jobs:
     strategy:
       matrix:
         os-version: [ubuntu-latest]
-        node-version: [16.x]
+        node-version: [24.x]
     runs-on: ${{ matrix.os-version }}
 
     steps:
@@ -21,8 +21,8 @@ jobs:
     - name: Prepare java
       uses: actions/setup-java@v3.3.0
       with:
-        distribution: 'adopt'
-        java-version: '11'
+        distribution: 'temurin'
+        java-version: '21'
 
     - name: Install clojure cli
       uses: DeLaGuardo/setup-clojure@master
@@ -34,7 +34,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
     - run: |
-        npm install
+        npm ci
         npm run ci-tests
 
   deploy:
@@ -42,7 +42,7 @@ jobs:
     strategy:
       matrix:
         os-version: [ubuntu-latest]
-        node-version: [18.x]
+        node-version: [24.x]
     runs-on: ubuntu-latest
 
     steps:
@@ -52,8 +52,8 @@ jobs:
     - name: Prepare java
       uses: actions/setup-java@v3.3.0
       with:
-        distribution: 'adopt'
-        java-version: '11'
+        distribution: 'temurin'
+        java-version: '21'
 
     - name: Install clojure cli
       uses: DeLaGuardo/setup-clojure@master
@@ -65,7 +65,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
     - run: |
-        npm install
+        npm ci
         npm run release
 
     - name: Deploy
