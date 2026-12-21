@@ -1,5 +1,6 @@
 (ns dev.lanjoni.panels.shell.components
-  (:require [dev.lanjoni.infra.preferences :as preferences]
+  (:require [dev.lanjoni.components.link :refer [link]]
+            [dev.lanjoni.infra.preferences :as preferences]
             [uix.core :as uix :refer [$ defui]]))
 
 (defui navbar-items
@@ -93,8 +94,10 @@
      {:className "footer footer-center bg-base text-base-content p-4 mt-auto"
       :data-testid "footer-component"}
      ($ :aside
-        ($ :p "Site by guto lanjoni. Source code released into the public domain under "
-           ($ :a {:className "underline"
-                  :href "https://unlicense.org/"}
-              "the Unlicense")
+        ($ :p "Site by guto lanjoni. "
+           ($ link {:url "https://github.com/lanjoni/lanjoni.dev"
+                    :title "Source code"})
+           " released into the public domain under "
+           ($ link {:url "https://unlicense.org/"
+                    :title "the Unlicense"})
            "."))))
