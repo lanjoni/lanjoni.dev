@@ -5,27 +5,11 @@
             [dev.lanjoni.panels.writing.view :as writing.view]))
 
 (def routes
-  ["/"
-   [""
-    {:name      ::home
-     :view      home.view/home
-     :link-text "home"
-     :controllers [{}]}]
-
-   ["about"
-    {:name      ::about
-     :view      about.view/about
-     :link-text "about"
-     :controllers [{}]}]
-
-   ["writing"
-    {:name      ::writing
-     :view      writing.view/writing
-     :link-text "writing"
-     :controllers [{}]}]
-
-   ["writing/:content-name"
-    {:name      ::content
-     :view      content.view/content
-     :link-text "content"
-     :controllers [{}]}]])
+  [["/" {:name ::home
+         :view home.view/home}]
+   ["/about" {:name ::about
+              :view about.view/about}]
+   ["/writing" {:name ::writing
+                :view writing.view/writing}]
+   ["/writing/:content-name" {:name ::content
+                              :view content.view/content}]])

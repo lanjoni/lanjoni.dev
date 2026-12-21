@@ -6,8 +6,7 @@
                 :modules          {:app {:init-fn dev.lanjoni.core/init}}
                 :dev              {:build-hooks [(teknql.tailwind/start-watch!)]}
                 :release          {:build-hooks [(teknql.tailwind/compile-release!)]}
-                :devtools         {:preloads [dev.lanjoni.dev]
-                                   :reload-strategy :full}
+                :devtools         {:preloads [uix.preload]}
                 :compiler-options {:optimizations :advanced
                                    :pseudo-names false
                                    :pretty-print false
@@ -17,9 +16,9 @@
                 :tailwind/output  "public/css/bundle.css"
                 :tailwind/files   {:base-path "."
                                    :tailwind.css "public/css/index.css"}}
-          :tests {:target    :browser-test
-                  :test-dir  "public/test"
-                  :ns-regexp "-test$"}
+          :test {:target    :browser-test
+                 :test-dir  "public/test"
+                 :ns-regexp "-test$"}
 
           :ci-tests {:target :karma
                      :output-to "public/test/ci.js"

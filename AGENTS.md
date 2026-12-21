@@ -6,7 +6,7 @@ Guidance for future agents working in this repository.
 
 `lanjoni.dev` is a static personal blog and markdown article site.
 
-- Stack: ClojureScript, Helix, Flex, Reitit, Shadow CLJS, React, Tailwind CSS, DaisyUI, react-markdown, remark-gfm.
+- Stack: ClojureScript, UIx, Reitit, Shadow CLJS, React, Tailwind CSS, DaisyUI, react-markdown, remark-gfm.
 - No backend. Static assets are served from `public`.
 - App entrypoint: `src/dev/lanjoni/core.cljs`.
 - Routes: `src/dev/lanjoni/routes.cljs`.
@@ -46,21 +46,17 @@ Do not run tests unless the user explicitly asks. In particular, do not run `npm
 
 - `src/dev/lanjoni/components`: shared UI components.
 - `src/dev/lanjoni/panels`: page-level views and panel-specific components/state.
-- `src/dev/lanjoni/infra`: wrappers and integration code for Helix, Flex, routing, HTTP, and user config.
+- `src/dev/lanjoni/infra/router.cljs`: UIx route context and Reitit history integration.
 - `test/dev/lanjoni`: CLJS tests mirroring source namespaces.
 - `test/dev/lanjoni/aux/testing_library.cljs`: Testing Library helpers.
 - `public/index.html`: static HTML shell.
 - `public/css/index.css`: Tailwind v4 imports, DaisyUI plugin config, theme tokens, and global styles.
 - `public/md`: markdown article content.
 
-The README mentions `tailwind.config.js`, but this repo currently uses Tailwind v4 configuration in `public/css/index.css`.
-
 ## ClojureScript Style
 
 - Use namespace `dev.lanjoni...` matching the file path.
-- Use the local `defnc` wrapper from `dev.lanjoni.infra.helix`.
-- Prefer `helix.dom :as d` for DOM elements.
-- Use `helix.core/$` for components.
+- Use `uix.core/defui` for components and `uix.core/$` for both DOM elements and components.
 - Keep props destructuring consistent with existing code:
   - Components usually accept one props map.
   - If destructuring namespaced keys with `:keys`, use the unqualified local symbol in the body.
@@ -88,10 +84,10 @@ The README mentions `tailwind.config.js`, but this repo currently uses Tailwind 
 
 ## State And Effects
 
-- Flex sources/signals live near the feature that owns the state.
-- Use `flex/source`, `flex/signal`, and `flex/batch` consistently with existing state files.
-- Keep async fetch behavior small and feature-local.
-- `content-fetch` guards stale responses with `request-seq`; preserve that behavior when touching article loading.
+- Keep component state local. Route state is scoped to the router and shared through `use-route`.
+- For app-wide state, use a ClojureScript atom and subscribe with `uix/use-atom`.
+- Keep async fetch behavior feature-local. The article view uses effect cleanup to abort outstanding requests; preserve that guard against stale responses.
+- Theme preferences live in `src/dev/lanjoni/infra/preferences.cljs` and are persisted under `preferences` in local storage.
 
 ## Tests
 
