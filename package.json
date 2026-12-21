@@ -6,6 +6,7 @@
     "ci-tests": "shadow-cljs compile ci-tests && karma start --single-run",
     "dev": "shadow-cljs watch app test",
     "lint": "classpath=$(clojure -Spath -A:dev) && clj-kondo --lint \"$classpath\" --copy-configs --dependencies --parallel && clj-kondo --lint src test",
+    "lint-fix": "cljfmt fix src test && npm run lint",
     "release": "shadow-cljs release app && npx tailwindcss -i ./public/css/index.css -o ./public/css/bundle.css --minify"
   },
   "repository": {
