@@ -88,11 +88,13 @@
     {:className "navbar-end"}
     ($ theme-controller {}))))
 
-(defui footer
-  []
-  (let [current-year (.getFullYear (js/Date.))]
-    ($ :footer
-     {:className "footer footer-center bg-base text-base-content p-4 mt-auto"
-      :data-testid "footer-component"}
-     ($ :aside
-      ($ :p "copyleft " current-year " - none right reserved by guto lanjoni")))))
+(defui footer []
+  ($ :footer
+   {:className "footer footer-center bg-base text-base-content p-4 mt-auto"
+    :data-testid "footer-component"}
+   ($ :aside
+    ($ :p "Site by guto lanjoni. Source code released into the public domain under "
+       ($ :a {:className "underline"
+              :href "https://unlicense.org/"}
+          "the Unlicense")
+       "."))))
