@@ -17,7 +17,7 @@ npm run dev
 
 Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to build the production assets in `public`.
 
-With [clj-kondo](https://github.com/clj-kondo/clj-kondo#installation) on your PATH, run `npm run lint` to load dependency lint settings and check `src` and `test`. With [cljfmt](https://github.com/weavejester/cljfmt#standalone) also installed, `npm run lint-fix` formats those directories in place before linting.
+With [clj-kondo](https://github.com/clj-kondo/clj-kondo#installation) on your PATH, run `npm run lint` to load dependency lint settings and check `src` and `test`. Run `npm run lint-fix` to format those directories in place before linting. The Clojure CLI fetches [cljfmt](https://github.com/weavejester/cljfmt) automatically.
 
 ## Structure
 
