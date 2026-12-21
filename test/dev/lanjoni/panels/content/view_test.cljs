@@ -25,7 +25,7 @@
                  (is (.getByTestId rendered "loading-component"))
                  (.rerender rendered (article-view "fast"))
                  (is (.-aborted @slow-signal))
-                 (p/resolve! slow-response (js/Response. "# Previous article"))
+                 (p/resolve slow-response (js/Response. "# Previous article"))
                  (p/let [heading (.findByRole rendered "heading" #js {:name "Current article"})]
                    (is heading)
                    (is (= "prose md:container md:mx-auto py-10"
