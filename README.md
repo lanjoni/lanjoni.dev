@@ -1,93 +1,29 @@
 # lanjoni.dev
-> using [helix-refx-tailwind-example](https://github.com/lanjoni/helix-refx-tailwind-example) but with flex instead of refx
 
-Static personal blog and markdown article website built using Helix, Flex and Tailwind CSS (with no backend).
+Static personal blog and Markdown article site built with ClojureScript, [UIx](https://github.com/pitch-io/uix), [Reitit](https://github.com/metosin/reitit), and Tailwind CSS. No backend is required.
 
-# Prerequisites
-Things you need installed to use this repository
+## Development
 
-- [Node.js](https://nodejs.dev/download)
-- [Clojure](https://clojure.org/guides/getting_started)
+Install Node.js, a JDK, and the Clojure CLI, then run:
 
-## Install dependencies
-```bash
-npm install
-```
-
-## Run application with shadow-cljs
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-### After running `npm start`
-- App available at http://localhost:5000
-- Dev tools available at http://localhost:5002
+- App: http://localhost:5000
+- Browser tests: http://localhost:5001
+- Shadow CLJS tools: http://localhost:5002
+
+Run `npm run ci-tests` for the headless Chrome suite, or `npm run release` to build the production assets in `public`.
 
 ## Structure
-```
-.
-├── public
-│   ├── css
-│   │   └── index.css
-│   ├── images
-│   │   └── some pictures
-│   ├── index.html
-│   └── md
-│       └── some articles
-├── src
-│   └── dev
-│       └── lanjoni
-│           ├── components
-│           │   ├── link.cljs
-│           │   ├── loading.cljs
-│           │   └── markdown.cljs
-│           ├── core.cljs
-│           ├── infra
-│           │   ├── flex
-│           │   │   └── hook.cljs
-│           │   ├── helix.cljc
-│           │   ├── http
-│           │   │   └── component.cljs
-│           │   ├── http.cljs
-│           │   ├── routes
-│           │   │   ├── core.cljs
-│           │   │   └── state.cljs
-│           │   └── user_config
-│           │       └── state.cljs
-│           ├── panels
-│           │   ├── about
-│           │   │   ├── components.cljs
-│           │   │   └── view.cljs
-│           │   ├── content
-│           │   │   ├── state.cljs
-│           │   │   └── view.cljs
-│           │   ├── error
-│           │   │   └── view.cljs
-│           │   ├── home
-│           │   │   └── view.cljs
-│           │   ├── shell
-│           │   │   ├── components.cljs
-│           │   │   └── view.cljs
-│           │   └── writing
-│           │       └── view.cljs
-│           ├── routes.cljs
-│           └── utils.cljs
-├── deps.edn
-├── package.json
-├── shadow-cljs.edn
-└── tailwind.config.js
-```
-- To add more articles you can put your `md` file into `public/md`. To see an article you can access `localhost:5000/#/writing/your-article-file-name`. This article will be parsed in real time using [react-markdown](https://github.com/remarkjs/react-markdown);
-- To add more dependencies you can update both `deps.edn` for Clojure dependencies or `package.json` for NPM dependencies;
-- To configure your [daisyUI](https://daisyui.com/) you can modify your `tailwind.config.js`;
-- The separation structure of page rendering is: `views -> panels -> components` or `views -> components`;
 
-## Used software
-- [shadow-cljs](https://github.com/thheller/shadow-cljs)
-- [helix](https://github.com/lilactown/helix)
-- [flex](https://github.com/lilactown/flex)
-- [tailwind css](https://github.com/tailwindlabs/tailwindcss)
+- `src/dev/lanjoni/core.cljs` mounts the UIx app. `routes.cljs` defines the routes and `infra/router.cljs` exposes the current hash route through UIx context.
+- `src/dev/lanjoni/panels` contains the views. The theme controller stores preferences in local storage, and the article view owns and cancels its Markdown request when navigating away.
+- `public/css/index.css` configures Tailwind CSS and DaisyUI.
+- `public/md` contains the articles. For example, `public/md/meet-datomic.md` is served at `/#/writing/meet-datomic`. Update the list in `src/dev/lanjoni/panels/writing/view.cljs` to link a new article from the writing page.
 
-# License
-This is free and unencumbered software released into the public domain.  
-For more information, please refer to <http://unlicense.org>
+## License
+
+This is free and unencumbered software released into the public domain. See [the Unlicense](https://unlicense.org/).
