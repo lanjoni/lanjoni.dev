@@ -52,6 +52,23 @@
             (fn [err] (is (= nil err))
               (done))))))
 
+(deftest theme-persistence-test
+  (let [storage js/localStorage
+        stored (.getItem storage "preferences")]
+    (try
+      (.removeItem storage "preferences")
+      (let [view (tl/render ($ components/theme-controller))
+            toggle (.getByTestId view "theme-controller-button")]
+        (tl/click toggle)
+        (is (= "{:dark-mode false}" (.getItem storage "preferences")))
+        (.unmount view)
+        (tl/render ($ components/theme-controller))
+        (is (= "lofi" (.getAttribute js/document.documentElement "data-theme"))))
+      (finally
+        (if stored
+          (.setItem storage "preferences" stored)
+          (.removeItem storage "preferences"))))))
+
 (deftest navbar-component-test
   (testing "navbar component should render with correct properties"
     (async done

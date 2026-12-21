@@ -3,7 +3,7 @@
             [dev.lanjoni.panels.error.view :refer [not-found]]
             [dev.lanjoni.panels.shell.view :refer [app-shell]]
             [dev.lanjoni.routes :refer [routes]]
-            [uix.core :refer [$ defui]]
+            [uix.core :as uix :refer [$ defui]]
             [uix.dom :as dom]))
 
 (defui app []
@@ -17,7 +17,11 @@
   (delay (dom/create-root (js/document.getElementById "app"))))
 
 (defn render []
-  (dom/render-root ($ with-router {:routes routes} ($ app)) @root))
+  (dom/render-root
+   ($ uix/strict-mode
+      ($ with-router {:routes routes}
+         ($ app)))
+   @root))
 
 (defn ^:export init []
   (render))
