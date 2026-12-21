@@ -2,7 +2,7 @@
   (:require [cljs.test :refer [async deftest is testing use-fixtures]]
             [dev.lanjoni.components.link :refer [link]]
             [dev.lanjoni.aux.testing-library :as tl]
-            [helix.core :refer [$]]
+            [uix.core :refer [$]]
             [matcher-combinators.test :refer [match?]]
             [promesa.core :as p]))
 

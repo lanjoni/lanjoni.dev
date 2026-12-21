@@ -1,6 +1,5 @@
 (ns dev.lanjoni.panels.writing.view
-  (:require [dev.lanjoni.infra.helix :refer [defnc]]
-            [helix.dom :as d]
+  (:require [uix.core :refer [$ defui]]
             [reitit.frontend.easy :as rfe]))
 
 (def ^:private content-list
@@ -29,37 +28,37 @@
      :path "elixir-scylladb"
      :tags ["elixir" "scylladb" "cli"]}]})
 
-(defnc writing [{:keys [_]}]
-  (d/div
-   (d/h1
+(defui writing []
+  ($ :div
+   ($ :h1
     {:className "text-5xl font-black"}
     "writing")
-   (d/div
+   ($ :div
     {:className "text-xl mt-6 flex flex-col space-y-6"}
-    (d/p
+    ($ :p
      "I write about software engineering, open source, and functional programming. Here are some of my latest posts:")
-    (d/div
+    ($ :div
      {:className "space-y-6"}
      (for [{:keys [title description published-at path tags]} (:posts content-list)]
-       (d/div
+       ($ :div
         {:key path}
-        (d/h2
+        ($ :h2
          {:className "text-3xl font-bold"}
-         (d/a
-          {:onClick #(rfe/push-state :dev.lanjoni.routes/content {:content-name path})
+         ($ :a
+          {:on-click #(rfe/push-state :dev.lanjoni.routes/content {:content-name path})
            :className "cursor-pointer hover:text-gray transition duration-300 ease-in-out"}
           title))
-        (d/p
+        ($ :p
          {:className "text-xl"}
          description)
-        (d/p
+        ($ :p
          {:className "text-sm text-gray"}
          (str "Published at " published-at))
-        (d/div
+        ($ :div
          {:className "space-x-2"
           :data-testid "tag-container"}
          (for [tag tags]
-           (d/span
+           ($ :span
             {:className "text-sm text-gray bg-[#F3F4F6] px-2 py-1 rounded"
              :key tag}
             tag)))))))))

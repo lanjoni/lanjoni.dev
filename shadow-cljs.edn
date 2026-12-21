@@ -6,8 +6,7 @@
                 :modules          {:app {:init-fn dev.lanjoni.core/init}}
                 :dev              {:build-hooks [(teknql.tailwind/start-watch!)]}
                 :release          {:build-hooks [(teknql.tailwind/compile-release!)]}
-                :devtools         {:preloads [dev.lanjoni.dev]
-                                   :reload-strategy :full}
+                :devtools         {:preloads [uix.preload]}
                 :compiler-options {:optimizations :advanced
                                    :pseudo-names false
                                    :pretty-print false

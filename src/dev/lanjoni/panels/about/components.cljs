@@ -1,30 +1,29 @@
 (ns dev.lanjoni.panels.about.components
-  (:require [dev.lanjoni.infra.helix :refer [defnc]]
-            [helix.dom :as d]))
+  (:require [uix.core :refer [$ defui]]))
 
-(defnc content-list
+(defui content-list
   [{:keys [content]}]
   (for [{:keys [url title description]}
         content]
-    (d/li
+    ($ :li
      {:key title
       :className "my-2"
       :data-testid "content-list-component"}
-     (d/a
+     ($ :a
       {:href url
        :target "_blank"
        :className "underline hover:text-gray transition duration-300"}
       title)
-     (d/span ":")
-     (d/span
+     ($ :span ":")
+     ($ :span
       {:className "ml-2"}
       description))))
 
-(defnc content-topic [{:keys [title content]}]
-  (d/div
+(defui content-topic [{:keys [title content]}]
+  ($ :div
    {:className "text-xl flex flex-col space-y-2"
     :data-testid "content-topic-component"}
-   (d/h1
+   ($ :h1
     {:className "text-3xl font-bold"}
     title)
    content))

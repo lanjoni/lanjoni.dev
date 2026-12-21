@@ -1,14 +1,13 @@
 (ns dev.lanjoni.core
-  (:require ["react-dom/client" :as rdom]
-            [dev.lanjoni.infra.flex.hook :refer [use-flex]]
-            [dev.lanjoni.infra.helix :refer [defnc]]
+  (:require [dev.lanjoni.infra.flex.hook :refer [use-flex]]
             [dev.lanjoni.infra.routes.core :refer [init-routes!]]
             [dev.lanjoni.infra.routes.state :refer [routes-db]]
             [dev.lanjoni.panels.shell.view :refer [app-shell]]
             [dev.lanjoni.panels.error.view :refer [not-found]]
-            [helix.core :refer [$]]))
+            [uix.core :refer [$ defui]]
+            [uix.dom :as dom]))
 
-(defnc app [{:keys []}]
+(defui app []
   (let [{:keys [current-route]} (use-flex routes-db)]
     (if-let [view (-> current-route :data :view)]
       ($ app-shell {:content view
@@ -16,10 +15,10 @@
       ($ not-found))))
 
 (defonce root
-  (rdom/createRoot (js/document.getElementById "app")))
+  (dom/create-root (js/document.getElementById "app")))
 
 (defn render []
-  (.render root ($ app)))
+  (dom/render-root ($ app) root))
 
 (defn ^:export init []
   (init-routes!)
